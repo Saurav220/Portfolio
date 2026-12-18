@@ -2,7 +2,7 @@ services:
   - type: web
     name: portfolio
     runtime: static
-    buildCommand: npm run build
+    buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
     headers:
       - path: /assets/*

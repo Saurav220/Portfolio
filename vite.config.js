@@ -1,13 +1,12 @@
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
+
+// The four design references live alongside this site in the development workspace.
+const references = ['Aswin', 'igloo', 'Lando Norris', 'Saailab']
 
 export default defineConfig({
-  plugins: [
-    react(),
-    tailwindcss(),
-  ],
+  optimizeDeps: { entries: ['index.html'] },
   server: {
-    host: '0.0.0.0',
+    watch: { ignored: references.map(dir => `**/${dir}/**`) },
+    fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', ...references.map(dir => `**/${dir}/**`)] },
   },
 })

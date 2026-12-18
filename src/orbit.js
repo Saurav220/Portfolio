@@ -1,0 +1,74 @@
+import { afterScroll } from './scroll.js'
+const scene = document.querySelector('.orbit')
+const link = scene.querySelector('a')
+const canvas = scene.querySelector('canvas')
+const still = scene.querySelector('img')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const profiles = [
+  ['GitHub', link.href],
+  ['LinkedIn', 'https://www.linkedin.com/in/saurav-pratihast/'],
+  ['X', 'https://x.com/PratihastSaurav'],
+]
+let current = 0
+let visible = false
+let loading = false
+let sculpture, pointer
+function refresh() {
+  const active = visible && !reduced.matches && !document.hidden
+  if (active && !loading) {
+    loading = true
+    import('./sculpture.js')
+      .then(async module => {
+        const volumes = await Promise.all(profiles.map(module.volume))
+        await afterScroll()
+        if (!visible || reduced.matches || document.hidden) {
+          loading = false
+          return
+        }
+        return module.create(canvas,profiles,volumes)
+      })
+      .then((result) => {
+        if (!result) return
+        sculpture = result
+        refresh()
+        if (
+          visible &&
+          !reduced.matches &&
+          link.matches(':hover') &&
+          matchMedia('(hover: hover)').matches
+        ) {
+          if (pointer) sculpture.move(pointer)
+        }
+      })
+      .catch((error) => console.warn('Using static social logos', error))
+  }
+  still.hidden = !!sculpture && !reduced.matches
+  canvas.hidden = !still.hidden
+  sculpture?.display(active, current)
+}
+scene.querySelectorAll('button').forEach((button, i) => {
+  button.onclick = () => {
+    current = (current + (i ? 1 : -1) + profiles.length) % profiles.length
+    const [name, url] = profiles[current]
+    link.href = url
+    link.querySelector('span').textContent = name
+    still.src = '/social/' + name.toLowerCase() + '.svg'
+    sculpture?.scatter(current)
+  }
+})
+function interact(event) {
+  if (event.pointerType !== 'mouse' || reduced.matches) return
+  pointer = event
+  sculpture?.move(event)
+}
+scene.addEventListener('pointerenter', interact)
+scene.addEventListener('pointermove', interact)
+scene.addEventListener('pointerleave', () => {
+  pointer = null
+})
+reduced.addEventListener('change', refresh)
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting
+  refresh()
+}, {rootMargin:'160px'}).observe(link)
+document.addEventListener('visibilitychange',refresh)
