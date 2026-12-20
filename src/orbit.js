@@ -12,21 +12,30 @@ const profiles = [
 let current = 0
 let visible = false
 let loading = false
-let near = false
+let failed = false
 let painted = false
 let sculpture, pointer
+const volumes = []
+const modules = () => import('./sculpture.js')
+function loadVolume(index) {
+  volumes[index] ??= modules().then(module => module.volume(profiles[index])).catch(error => {
+    volumes[index] = undefined
+    throw error
+  })
+  return volumes[index]
+}
 function refresh() {
-  const active = visible && !reduced.matches && !document.hidden
-  if (near && !reduced.matches && !document.hidden && !loading) {
+  const active = visible && !failed && !reduced.matches && !document.hidden
+  if (!reduced.matches && !document.hidden && !loading) {
     loading = true
-    import('./sculpture.js')
-      .then(async module => {
-        const volumes = await Promise.all(profiles.map(module.volume))
+    const initial = current
+    Promise.all([modules(), loadVolume(initial)])
+      .then(([module, volume]) => {
         if (reduced.matches || document.hidden) {
           loading = false
           return
         }
-        return module.create(canvas, profiles, volumes, current, () => {
+        return module.create(canvas, profiles[initial][0], volume, () => {
           painted = true
           updateLayers()
         })
@@ -35,6 +44,8 @@ function refresh() {
         if (!result) return
         sculpture = result
         refresh()
+        if (current !== initial) showProfile(current)
+        for (const index of profiles.keys()) loadVolume(index).catch(() => {})
         if (
           visible &&
           !reduced.matches &&
@@ -44,14 +55,18 @@ function refresh() {
           if (pointer) sculpture.move(pointer)
         }
       })
-      .catch((error) => console.warn('Using static social logos', error))
+      .catch(error => {
+        failed = true
+        updateLayers()
+        console.warn('Using static social logos', error)
+      })
   }
   updateLayers()
-  sculpture?.display(active, current)
+  sculpture?.display(active, !painted && !reduced.matches && !document.hidden)
 }
 function updateLayers() {
-  canvas.hidden = !sculpture || reduced.matches
-  still.hidden = painted && !reduced.matches
+  canvas.hidden = !sculpture || reduced.matches || failed
+  still.hidden = !failed && !reduced.matches
   canvas.classList.toggle('awaiting-frame', !painted)
 }
 scene.querySelectorAll('button').forEach((button, i) => {
@@ -61,9 +76,22 @@ scene.querySelectorAll('button').forEach((button, i) => {
     link.href = url
     link.querySelector('span').textContent = name
     still.src = '/social/' + name.toLowerCase() + '.svg'
-    sculpture?.scatter(current)
+    if (sculpture) showProfile(current)
   }
 })
+async function showProfile(index) {
+  try {
+    const volume = await loadVolume(index)
+    if (current !== index) return
+    failed = false
+    sculpture.scatter(profiles[index][0], volume)
+    refresh()
+  } catch {
+    if (current !== index) return
+    failed = true
+    refresh()
+  }
+}
 function interact(event) {
   if (reduced.matches) return
   pointer = event
@@ -83,8 +111,7 @@ new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting
   refresh()
 }, {rootMargin:'160px'}).observe(link)
-new IntersectionObserver(([entry]) => {
-  near = entry.isIntersecting
-  refresh()
-}, {rootMargin:'1100px'}).observe(link)
 document.addEventListener('visibilitychange',refresh)
+
+refresh()
+

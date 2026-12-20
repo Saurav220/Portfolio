@@ -17,6 +17,7 @@
     <link rel="icon" href="/mark.svg" type="image/svg+xml">
     <link rel="alternate" type="text/markdown" href="/profile.md" title="Saurav’s text profile">
     <link rel="preload" href="/hero-portrait.webp" as="image" fetchpriority="high">
+    <link rel="preload" href="/social/github.volume" as="fetch" crossorigin media="(prefers-reduced-motion: no-preference)">
     <link rel="stylesheet" href="/src/style.css">
     <script>
       try {
@@ -90,7 +91,8 @@
       <section class="orbit" aria-label="Social profiles">
         <button aria-label="Previous profile">←</button>
         <a href="https://github.com/saurav220" target="_blank" rel="noopener noreferrer">
-          <img src="/social/github.svg" alt="" width="200" height="200">
+          <img src="/social/github.svg" alt="" width="200" height="200" hidden>
+          <noscript><img src="/social/github.svg" alt="" width="200" height="200"></noscript>
           <canvas aria-hidden="true" hidden></canvas>
           <span aria-live="polite">GitHub</span>
         </a>

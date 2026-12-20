@@ -57,7 +57,7 @@ function seedLogo(volume, scale) {
   return texture
 }
 
-export function create(canvas, profiles, volumes, current, onFirstFrame) {
+export function create(canvas, name, volume, onFirstFrame) {
   const renderer = new T.WebGLRenderer({ canvas, alpha: true })
   if (!renderer.extensions.has('EXT_color_buffer_float'))
     throw Error('Float render targets unavailable')
@@ -74,15 +74,15 @@ export function create(canvas, profiles, volumes, current, onFirstFrame) {
     T.FloatType,
   )
   zero.needsUpdate = true
-  const initialScale = profiles[current][0] === 'X' ? 1.3 : 1.25
-  const initialLogo = seedLogo(volumes[current], initialScale)
+  const initialScale = name === 'X' ? 1.3 : 1.25
+  const initialLogo = seedLogo(volume, initialScale)
   const u = {
     randomness: uniform(seed(false)),
     tTexture1: uniform(initialLogo),
     tTexture2: uniform(zero),
     tOrig: uniform(origin),
     tVel: fluid.velUniform,
-    tVolume: uniform(volumes[current]),
+    tVolume: uniform(volume),
     uModelMatrix: uniform(new T.Matrix4()),
     uViewMatrix: uniform(camera.matrixWorldInverse),
     uProjMatrix: uniform(camera.projectionMatrix),
@@ -165,8 +165,9 @@ export function create(canvas, profiles, volumes, current, onFirstFrame) {
     transition = 1,
     write = 0
   let painted = false
+  let active = false
   function draw(now) {
-    frame = requestAnimationFrame(draw)
+    frame = active ? requestAnimationFrame(draw) : 0
     if (now - last < 15) return
     const delta = Math.max(0, Math.min(33.33, now - last))
     last = now
@@ -200,10 +201,10 @@ export function create(canvas, profiles, volumes, current, onFirstFrame) {
     }
   }
   return {
-    display(active, current) {
+    display(visible, prepare) {
+      active = visible
       cancelAnimationFrame(frame)
-      if (!active) return
-      u.tVolume.value = volumes[current]
+      if (!active && !prepare) return
       last = performance.now() - 17
       frame = requestAnimationFrame(draw)
     },
@@ -214,9 +215,9 @@ export function create(canvas, profiles, volumes, current, onFirstFrame) {
         1 - (event.clientY - rect.top) / rect.height,
       )
     },
-    scatter(next) {
-      u.tVolume.value = volumes[next]
-      u.uVolumeScale.value = profiles[next][0] === 'X' ? 1.3 : 1.25
+    scatter(nextName, nextVolume) {
+      u.tVolume.value = nextVolume
+      u.uVolumeScale.value = nextName === 'X' ? 1.3 : 1.25
       u.uRotation.value = Math.PI * 1.5
       transition = 0
     },
