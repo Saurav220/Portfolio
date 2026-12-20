@@ -1,4 +1,4 @@
-import{n as e}from"./index-vXDpop2w.js";import{A as t,C as n,D as r,O as i,i as a,k as o,m as s,t as c,v as l}from"./three.module-c2vKGnTP.js";var u=`uniform float time;uniform vec2 resolution;
+import{n as e}from"./index-BhfirGCh.js";import{A as t,C as n,D as r,O as i,i as a,k as o,m as s,t as c,v as l}from"./three.module-c2vKGnTP.js";var u=`uniform float time;uniform vec2 resolution;
 
 //- edit
 
