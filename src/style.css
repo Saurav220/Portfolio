@@ -627,6 +627,7 @@ dialog::backdrop { background: #090907a8; backdrop-filter: blur(5px) }
 .orbit canvas { position: absolute; width: 155%; height: 155%; pointer-events: none }
 .orbit img { width: 60%; height: auto }
 .orbit [hidden] { display: none }
+.orbit canvas.awaiting-frame { visibility: hidden }
 [data-theme=dark] .orbit img { filter: invert(1) }
 .orbit span { position: absolute; top: calc(100% + 36px); font: 600 16px "DM Sans Variable", sans-serif; white-space: nowrap }
 .orbit span::after { content: " ↗" }

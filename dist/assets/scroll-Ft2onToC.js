@@ -1,0 +1,1 @@
+var e=-1/0;window.addEventListener(`scroll`,()=>{e=performance.now()},{passive:!0});function t(){return performance.now()-e<130}async function n(){for(;t();)await new Promise(e=>setTimeout(e,135))}export{t as n,n as t};

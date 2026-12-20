@@ -1,5 +1,4 @@
 import { touchPreview } from './touch-preview.js'
-import { afterScroll } from './scroll.js'
 const scene = document.querySelector('.orbit')
 const link = scene.querySelector('a')
 const canvas = scene.querySelector('canvas')
@@ -13,20 +12,24 @@ const profiles = [
 let current = 0
 let visible = false
 let loading = false
+let near = false
+let painted = false
 let sculpture, pointer
 function refresh() {
   const active = visible && !reduced.matches && !document.hidden
-  if (active && !loading) {
+  if (near && !reduced.matches && !document.hidden && !loading) {
     loading = true
     import('./sculpture.js')
       .then(async module => {
         const volumes = await Promise.all(profiles.map(module.volume))
-        await afterScroll()
-        if (!visible || reduced.matches || document.hidden) {
+        if (reduced.matches || document.hidden) {
           loading = false
           return
         }
-        return module.create(canvas,profiles,volumes)
+        return module.create(canvas, profiles, volumes, current, () => {
+          painted = true
+          updateLayers()
+        })
       })
       .then((result) => {
         if (!result) return
@@ -43,9 +46,13 @@ function refresh() {
       })
       .catch((error) => console.warn('Using static social logos', error))
   }
-  still.hidden = !!sculpture && !reduced.matches
-  canvas.hidden = !still.hidden
+  updateLayers()
   sculpture?.display(active, current)
+}
+function updateLayers() {
+  canvas.hidden = !sculpture || reduced.matches
+  still.hidden = painted && !reduced.matches
+  canvas.classList.toggle('awaiting-frame', !painted)
 }
 scene.querySelectorAll('button').forEach((button, i) => {
   button.onclick = () => {
@@ -76,4 +83,8 @@ new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting
   refresh()
 }, {rootMargin:'160px'}).observe(link)
+new IntersectionObserver(([entry]) => {
+  near = entry.isIntersecting
+  refresh()
+}, {rootMargin:'1100px'}).observe(link)
 document.addEventListener('visibilitychange',refresh)

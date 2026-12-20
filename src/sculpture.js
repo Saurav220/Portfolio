@@ -36,7 +36,28 @@ function seed(origin) {
   return texture
 }
 
-export function create(canvas, profiles, volumes) {
+// Seed inside the volume so the first frame already has the logo silhouette.
+function seedLogo(volume, scale) {
+  const {data, width} = volume.image
+  const interior = []
+  for (let i = 0; i < data.length / 4; i++) {
+    if (data[i * 4 + 3] < 127) interior.push(i)
+  }
+  const values = new Float32Array(size * size * 4)
+  const step = cube / (width * scale)
+  for (let i = 0; i < values.length; i += 4) {
+    const cell = interior[Math.floor(Math.random() * interior.length)]
+    values[i] = (cell % width + Math.random() - width / 2) * step
+    values[i + 1] = (Math.floor(cell / width) % width + Math.random() - width / 2) * step
+    values[i + 2] = (Math.floor(cell / (width * width)) + Math.random() - width / 2) * step
+    values[i + 3] = 0.5
+  }
+  const texture = new T.DataTexture(values, size, size, T.RGBAFormat, T.FloatType)
+  texture.needsUpdate = true
+  return texture
+}
+
+export function create(canvas, profiles, volumes, current, onFirstFrame) {
   const renderer = new T.WebGLRenderer({ canvas, alpha: true })
   if (!renderer.extensions.has('EXT_color_buffer_float'))
     throw Error('Float render targets unavailable')
@@ -53,19 +74,21 @@ export function create(canvas, profiles, volumes) {
     T.FloatType,
   )
   zero.needsUpdate = true
+  const initialScale = profiles[current][0] === 'X' ? 1.3 : 1.25
+  const initialLogo = seedLogo(volumes[current], initialScale)
   const u = {
     randomness: uniform(seed(false)),
-    tTexture1: uniform(origin),
+    tTexture1: uniform(initialLogo),
     tTexture2: uniform(zero),
     tOrig: uniform(origin),
     tVel: fluid.velUniform,
-    tVolume: uniform(volumes[0]),
+    tVolume: uniform(volumes[current]),
     uModelMatrix: uniform(new T.Matrix4()),
     uViewMatrix: uniform(camera.matrixWorldInverse),
     uProjMatrix: uniform(camera.projectionMatrix),
     uCubeSize: uniform(cube),
     uRotation: uniform(0),
-    uVolumeScale: uniform(1.25),
+    uVolumeScale: uniform(initialScale),
     uLightPos: uniform(new T.Vector3(-0.75, 1, -0.1)),
     uAdditionalNoise: uniform(0),
     uShowNoise: uniform(0),
@@ -141,6 +164,7 @@ export function create(canvas, profiles, volumes) {
     last,
     transition = 1,
     write = 0
+  let painted = false
   function draw(now) {
     frame = requestAnimationFrame(draw)
     if (now - last < 15) return
@@ -169,13 +193,18 @@ export function create(canvas, profiles, volumes) {
     write = 1 - write
     renderer.setRenderTarget(null)
     renderer.render(points, camera)
+    if (!painted) {
+      painted = true
+      initialLogo.dispose()
+      onFirstFrame()
+    }
   }
   return {
     display(active, current) {
       cancelAnimationFrame(frame)
       if (!active) return
       u.tVolume.value = volumes[current]
-      last = performance.now()
+      last = performance.now() - 17
       frame = requestAnimationFrame(draw)
     },
     move(event) {
