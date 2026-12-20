@@ -4,8 +4,6 @@ const layers = Array.from(scene.querySelectorAll('.footer-crowd'), canvas => ({
   context: canvas.getContext('2d'),
 }))
 const [backLayer, frontLayer] = layers
-const control = scene.querySelector('.footer-scene-control')
-const label = control.querySelector('span')
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)')
 
 // Every sprite faces right in source art, with pixel rectangles around each figure.
@@ -37,7 +35,6 @@ let sprites = []
 let groups = []
 let width = 0
 let height = 0
-let playing = !motionPreference.matches
 let visible = false
 let frame = 0
 let lastTime = 0
@@ -93,7 +90,7 @@ function tick(now) {
 }
 
 function syncPlayback() {
-  const isAnimating = playing && visible && !document.hidden && sprites.length > 0
+  const isAnimating = !motionPreference.matches && visible && !document.hidden && sprites.length > 0
 
   if (isAnimating) {
     if (!frame) frame = requestAnimationFrame(tick)
@@ -104,8 +101,6 @@ function syncPlayback() {
   }
 
   scene.classList.toggle('is-animating', isAnimating)
-  scene.classList.toggle('is-paused', !playing)
-  label.textContent = playing ? 'Pause crowd' : 'Play crowd'
 }
 
 function resize() {
@@ -133,7 +128,6 @@ async function loadCrowd() {
   }))
   sprites = results.flatMap(result => result.status === 'fulfilled' ? result.value : [])
   if (sprites.length) {
-    control.hidden = false
     resize()
     syncPlayback()
   }
@@ -149,13 +143,5 @@ if (layers.every(layer => layer.context)) {
   new ResizeObserver(resize).observe(scene)
   document.addEventListener('visibilitychange', syncPlayback)
 
-  control.addEventListener('click', () => {
-    playing = !playing
-    syncPlayback()
-  })
-
-  motionPreference.addEventListener('change', () => {
-    playing = !motionPreference.matches
-    syncPlayback()
-  })
+  motionPreference.addEventListener('change', syncPlayback)
 }
