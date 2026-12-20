@@ -1,3 +1,4 @@
+import { touchPreview } from './touch-preview.js'
 import { afterScroll } from './scroll.js'
 import * as T from 'three'
 
@@ -76,14 +77,17 @@ async function mount(host) {
 
   const target = new T.Vector3()
   const follow = new T.Vector3()
-  host.addEventListener('pointermove', (event) => {
-    if (event.pointerType === 'touch') return
+  function tiltToward(event) {
     const rect = host.getBoundingClientRect()
     target.set(
       (2 * (event.clientX - rect.left)) / rect.width - 1,
       (2 * (event.clientY - rect.top)) / rect.height - 1,
       1,
     )
+  }
+  touchPreview(host, tiltToward, () => target.setScalar(0), host.closest('button'))
+  host.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse') tiltToward(event)
   })
   for (const event of ['pointerleave', 'pointercancel'])
     host.addEventListener(event, () => target.setScalar(0))

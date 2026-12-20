@@ -1,3 +1,4 @@
+import { touchPreview } from './touch-preview.js'
 import { afterScroll } from './scroll.js'
 const scene = document.querySelector('.orbit')
 const link = scene.querySelector('a')
@@ -57,12 +58,16 @@ scene.querySelectorAll('button').forEach((button, i) => {
   }
 })
 function interact(event) {
-  if (event.pointerType !== 'mouse' || reduced.matches) return
+  if (reduced.matches) return
   pointer = event
   sculpture?.move(event)
 }
-scene.addEventListener('pointerenter', interact)
-scene.addEventListener('pointermove', interact)
+touchPreview(link, interact, () => { pointer = null })
+function hover(event) {
+  if (event.pointerType === 'mouse') interact(event)
+}
+scene.addEventListener('pointerenter', hover)
+scene.addEventListener('pointermove', hover)
 scene.addEventListener('pointerleave', () => {
   pointer = null
 })

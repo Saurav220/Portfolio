@@ -493,28 +493,6 @@ dialog::backdrop { background: #090907a8; backdrop-filter: blur(5px) }
   .masthead.pinned { height: 64px }
   .masthead .pill { padding: 0 1.1em; min-height: 39px; gap: .55em }
   .actions { gap: 5px }
-  .hero {
-    --hero-height: max(620px, 100svh);
-    --portrait-height: min(calc(var(--hero-height) * .52), 103vw);
-  }
-
-  .portrait { left: 50%; bottom: calc(var(--portrait-height) * .55) }
-  .hero-copy { display: contents }
-  .hero-identity { position: absolute; z-index: 2; top: calc(var(--head) + 14px); inset-inline: var(--gutter) }
-  .hero-identity h1 { font-size: clamp(1.95rem, 9.4vw, 4.2rem); line-height: .96; letter-spacing: -.058em; word-spacing: .06em }
-  .hero-identity h1 span { display: inline }
-  .hero-identity p { max-width: none; margin-block: .6em 0; font-size: clamp(.85rem, 3.6vw, 1.2rem) }
-  .hero-copy .location { display: none }
-  .hero-actions {
-    position: absolute;
-    z-index: 2;
-    justify-content: space-between;
-    inset-inline: var(--gutter);
-    bottom: max(20px, 4svh);
-    margin-top: 0;
-  }
-
-
   .panel { padding-block: 76px }
   .section-heading, .about .section-heading { font-size: clamp(2.9rem,10.8vw,4.75rem) }
   .about-title { flex-wrap: wrap; gap: 26px }
@@ -612,12 +590,10 @@ dialog::backdrop { background: #090907a8; backdrop-filter: blur(5px) }
   .brand img { display: none }
   .brand h1 { font-size: 19px }
   .brand h1 span { display: block }
-  .hero-copy { display: flex; flex-direction: column; align-items: center; gap: 16px; bottom: 4svh }
-  .hero-copy .location { display: none }
-  .hero-copy .hero-actions { align-self: center }
+  .hero-copy { display: flex; flex-direction: column; align-items: center; gap: 10px; bottom: max(20px,3svh) }
+  .hero-copy .location { order: -1; font-size: 11px }
+  .hero-copy .hero-actions { align-self: center; margin-top: 6px }
   .hero-identity p { text-align: center; font-size: 1.4rem; max-width: 20ch }
-  .hero .portrait-media { --fade-end: calc(35% + var(--hero-height)*.54 - 105px) }
-  .hero .portrait { top: calc(42% - var(--portrait-height)*.35) }
 }
 
 /* Social sculpture */
@@ -718,4 +694,33 @@ body { isolation: isolate }
 }
 @media (prefers-reduced-motion: reduce) {
   .gallery:not(.has-planets) .project > h3 > button:is(:hover,:focus-visible) img { transform: none }
+}
+
+/* Touch gestures share the desktop artwork and keep native page scrolling. */
+.portrait-hit, .orbit a, .project-image {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+@media (max-width: 760px) {
+  .hero .portrait { top: calc(40% - var(--portrait-height)*.35) }
+  .hero .portrait-media { --fade-end: calc(35% + var(--hero-height)*.60 - 149px) }
+  .hero { --hero-height: max(550px,100svh); --portrait-height: min(calc(var(--hero-height)*1.22), 218vw) }
+  .orbit { --size: min(65vw, 49svh); gap: min(4vw,16px) }
+  .orbit::before { width: max(100%, 245vw); height: min(110vw, 60svh) }
+  .project-image { max-width: 420px; margin-inline: auto }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .hero { --hero-height: max(350px,100svh); --portrait-height: calc(var(--hero-height)*1.39) }
+  .hero .portrait { top: calc(49% - var(--portrait-height)*.35) }
+  .hero .portrait-media { --fade-end: calc(35% + var(--hero-height)*.51) }
+  .masthead { height: 60px }
+  .brand img { display:none }
+  .hero-copy { display: grid; inset: auto 3vw 18px; gap: 6px; grid-template-columns: 1fr auto }
+  .hero-copy .location { order: 0; font-size: 10px }
+  .hero-copy .hero-actions { flex-direction: column; align-self: end; gap: 6px }
+  .hero-copy .hero-work, .hero-copy .portrait-toggle { min-height: 40px; font-size: 14px }
+  .hero-identity p { text-align: left; font-size: clamp(16px,2.4vw,21px); max-width: 15ch }
 }

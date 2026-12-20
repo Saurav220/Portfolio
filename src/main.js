@@ -1,3 +1,4 @@
+import { touchPreview } from './touch-preview.js'
 import('./room.js')
 import('./planets.js')
 import './orbit.js'
@@ -67,11 +68,14 @@ const helmetImage = helmetLayer.querySelector('img')
 const portraitTurn = createPortraitTurn(portrait, reduceMotion)
 
 const hero = portrait.closest('.hero')
-hero.addEventListener('pointermove', event => {
-  if (event.pointerType !== 'mouse') return
+function aimPortrait(event) {
   const frame = portrait.getBoundingClientRect()
   portraitTurn.aim(event.clientX / innerWidth, (event.clientY-frame.top)/frame.height,
     (event.clientX-frame.left)/frame.width)
+}
+touchPreview(portraitHit, aimPortrait, () => portraitTurn.reset())
+hero.addEventListener('pointermove', event => {
+  if (event.pointerType === 'mouse') aimPortrait(event)
 })
 hero.addEventListener('pointerleave', () => portraitTurn.reset())
 portraitHit.hidden = false
