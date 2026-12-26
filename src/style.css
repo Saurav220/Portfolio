@@ -513,7 +513,7 @@ dialog::backdrop { background: #060d1aa8; backdrop-filter: blur(5px) }
 .masthead .theme { width: 46px; height: 46px; border: 1px solid var(--line) }
 .visitors { min-height: 46px; padding: 0 1.2em; gap: .65em; font-size: .96rem }
 #visits { font-variant-numeric: tabular-nums }
-.resume-download { margin: 24px 24px 0 0 }
+.resume-download { margin-top: 24px }
 .hero { --portrait-height: min(calc(var(--hero-height) * 1.54), 244vw) }
 .hero .portrait { left: calc(50% + var(--portrait-height) * .018); bottom: auto; aspect-ratio: 1; top: calc(46% - var(--portrait-height) * .35) }
 .portrait-hit { inset: 8% 0 0; clip-path: polygon(30% 0,70% 0,72% 49%,100% 69%,100% 100%,0 100%,0 69%,28% 49%) }
@@ -671,7 +671,6 @@ body { isolation: isolate }
 
 
 .resume-only { display: none }
-#print-resume { margin-top: 24px }
 @page { size: A4; margin: 16mm 18mm }
 @media print {
   :root, :root[data-theme] {
@@ -682,7 +681,7 @@ body { isolation: isolate }
     --line: #bcc3ce;
     font-size: 11pt;
   }
-  body > :not(main), main > :not(#experience), #experience::before, .resume-download, #print-resume { display: none !important }
+  body > :not(main), main > :not(#experience), #experience::before, .resume-download { display: none !important }
   body, main, #experience { display: block; overflow: visible; height: auto; margin: 0; padding: 0; transform: none }
   .resume-only { display: block; line-height: 1.5 }
   .resume-only strong { font-size: 26pt; letter-spacing: -.04em }

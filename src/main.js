@@ -229,5 +229,3 @@ async function showVisits() {
     count.toLocaleString('en-US')
 }
 showVisits().catch(() => { /* Keep the placeholder when storage or the API is unavailable. */ })
-
-document.querySelector('#print-resume').addEventListener('click', () => window.print())

@@ -28,9 +28,9 @@ The site is a static build for a domain root. Render can use the included `rende
 
 ## Résumé and visits
 
-Replace `public/resume.pdf` on main to update both download links. Keep the same lowercase filename. After the tests pass, GitHub Actions copies the PDF into the tracked dist folder and commits it if needed. The printable HTML and Markdown profile are maintained separately.
+Replace `public/resume.pdf` on main to update both résumé links. Keep the same lowercase filename. After the tests pass, GitHub Actions copies the PDF into the tracked dist folder and commits it if needed. The printable HTML and Markdown profile are maintained separately.
 
-Choose Print / Save PDF under Experience for an A4 copy. The print layout reuses the timeline. Keep contact and skills in sync with profile.md.
+Resume opens the PDF in a new tab. Download Resume under Experience saves the same file. The print layout reuses the timeline. Keep contact and skills in sync with profile.md.
 
 The production header estimates visits using [CountAPI](https://countapi.mileshilliard.com/). Requests go directly to the provider, which sees the visitor's IP address. Each browser stores a timestamp locally for deduplication. Reloads within 30 minutes read the total. Blocked storage, failed requests and invalid results leave a dash. The key is public, so the total can be inflated. Local builds skip counting unless VITE_VISIT_KEY is set to a separate test key.
 
