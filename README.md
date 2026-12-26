@@ -25,3 +25,11 @@ The site is a static build for a domain root. Render can use the included `rende
 - `src/style.css` holds typography, layout, themes and motion. `src/main.js` handles navigation, local time, dialogs and clipboard actions. The QR code is generated locally for the current site address.
 - Opening GitHub activity requests public contributions for `saurav220` from the API used on the original site. If it is unavailable, the profile link remains available.
 - The Aswin, igloo, Lando Norris and Saailab folders in the development workspace are design references. Neither the source archive nor the build needs these folders.
+
+## Résumé and visits
+
+Choose Print / Save PDF under Experience for an A4 copy. The print layout reuses the timeline. Keep contact and skills in sync with profile.md.
+
+The production footer estimates visits using [CountAPI](https://countapi.mileshilliard.com/). Requests go directly to the provider, which sees the visitor's IP address. Each browser stores a timestamp locally for deduplication. Reloads within 30 minutes read the total. Blocked storage, failed requests and invalid results hide the count. The key is public, so the total can be inflated. Local builds skip counting unless VITE_VISIT_KEY is set to a separate test key.
+
+Run `npm test` with Chrome installed. GitHub Actions checks API behavior, browser behavior and the production build on pull requests and main. Render handles deployment. The Blueprint uses After CI Checks Pass. For a manually configured Render site, select that option in the site's Auto-Deploy settings to enforce the same gate.

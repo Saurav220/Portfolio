@@ -9,3 +9,4 @@ dist/
 /.impeccable/*
 !/.impeccable/config.json
 /handoff/
+/test-results/

@@ -238,3 +238,19 @@ github.addEventListener('toggle', async () => {
 
 
 
+
+import { countVisit } from './visits.js'
+
+async function showVisits() {
+  const key = location.hostname === 'portfolio-62s2.onrender.com'
+    ? 'saurav220-portfolio-62s2-visits'
+    : import.meta.env.VITE_VISIT_KEY
+  if (!key) return
+  const record = () => countVisit('https://countapi.mileshilliard.com/api/v1', key, localStorage)
+  const count = await (navigator.locks ? navigator.locks.request(key, record) : record())
+  document.querySelector('#visits').textContent =
+    count.toLocaleString('en-US') + (count === 1 ? ' visit' : ' visits')
+}
+showVisits().catch(() => { /* Leave the count hidden when storage or the API is unavailable. */ })
+
+document.querySelector('#print-resume').addEventListener('click', () => window.print())

@@ -696,3 +696,32 @@ body { isolation: isolate }
   .hero-copy .hero-work, .hero-copy .portrait-toggle { min-height: 40px; font-size: 14px }
   .hero-identity p { text-align: left; font-size: clamp(16px,2.4vw,21px); max-width: 15ch }
 }
+
+#visits:not(:empty)::before { content: " / "; color: var(--accent-ink); margin-inline: .4em }
+#visits { white-space: nowrap; font-variant-numeric: tabular-nums }
+
+.resume-only { display: none }
+#print-resume { margin-top: 24px }
+@page { size: A4; margin: 16mm 18mm }
+@media print {
+  :root, :root[data-theme] {
+    color-scheme: light;
+    --ink: #101724;
+    --muted: #303948;
+    --paper: white;
+    --line: #bcc3ce;
+    font-size: 11pt;
+  }
+  body > :not(main), main > :not(#experience), #experience::before, #print-resume { display: none !important }
+  body, main, #experience { display: block; overflow: visible; height: auto; margin: 0; padding: 0; transform: none }
+  .resume-only { display: block; line-height: 1.5 }
+  .resume-only strong { font-size: 26pt; letter-spacing: -.04em }
+  .resume-only a { text-decoration: underline }
+  #experience h2, .resume-only h3 { font-size: 16pt; letter-spacing: -.03em; margin: 18pt 0 6pt }
+  .timeline { margin: 0 }
+  .timeline article { display: block; padding: 12pt 0; font-size: 11pt; break-inside: avoid }
+  .timeline article > div:not(.small) { margin: 4pt 0 }
+  .timeline .small { font-size: 9pt }
+  .timeline .small span { display: inline; margin-left: 8pt }
+  .timeline h3 { font-size: 13pt }
+}
