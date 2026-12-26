@@ -17,7 +17,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
 function updateTheme(dark) {
   root.dataset.theme = dark ? 'dark' : 'light'
   themeButton.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme')
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#171e2b' : '#c2cad7'
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--paper').trim()
 }
 updateTheme(root.dataset.theme === 'dark')
 themeButton.addEventListener('click', () => {
@@ -162,14 +162,17 @@ async function loadProfile(dialog) {
 async function loadQR(dialog) {
   const url = new URL('/', window.location.href).href
   const canvas = dialog.querySelector('canvas')
-  dialog.querySelector('p').textContent = url
+  dialog.querySelector('.share-url').textContent = url
   dialog.querySelector('[data-copy]').dataset.copy = url
+  const error = dialog.querySelector('.qr-error')
+  error.hidden = true
   try {
     const { default: QRCode } = await import('qrcode')
     await QRCode.toCanvas(canvas, url, { width: 240, margin: 3 })
     canvas.hidden = false
   } catch {
     canvas.hidden = true
+    error.hidden = false
   }
 }
 
@@ -184,7 +187,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
       else notice.textContent = 'Email copied'
     } catch {
       // Text selection works on HTTP previews without the Clipboard API.
-      const address = dialog ? dialog.querySelector('p') : document.querySelector('.email a')
+      const address = dialog ? dialog.querySelector('.share-url') : document.querySelector('.email a')
       const selection = getSelection()
       selection.selectAllChildren(address)
       if (dialog) button.textContent = 'Link selected'

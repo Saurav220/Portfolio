@@ -1,4 +1,5 @@
 node_modules/
+dist/
 .vite/
 *.log
 /Aswin/
@@ -8,4 +9,3 @@ node_modules/
 /.impeccable/*
 !/.impeccable/config.json
 /handoff/
-/.codex-attachments/

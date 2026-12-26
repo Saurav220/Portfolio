@@ -43,11 +43,11 @@ void main() {
     gl_FragColor = vec4(color, 1.0);
     #include <colorspace_fragment>
 }
-            `;async function d(){let d=document.querySelector(`.light-room`),f=await new o().loadAsync(`/igloo-dots.png`);f.wrapS=f.wrapT=n;let p=new c({canvas:d}),m=new l(30,1,.1,150);m.position.set(0,-9.83,-1.5),m.lookAt(0,-9.81,0);let h={uColor1:{value:new a(`#6a6f7d`)},uColor2:{value:new a(`#e1e6f1`)},tDotPattern:{value:f},resolution:{value:new t},time:{value:0}},g=new s(new i(100,32,32),new r({uniforms:h,side:1,fragmentShader:u,vertexShader:`
+            `;async function d(){let d=document.querySelector(`.light-room`),f=await new o().loadAsync(`/igloo-dots.png`);f.wrapS=f.wrapT=n;let p=new c({canvas:d}),m=new l(30,1,.1,150);m.position.set(0,-9.83,-1.5),m.lookAt(0,-9.81,0);let h={uColor1:{value:new a(`#6a717d`)},uColor2:{value:new a(`#e1e6f1`)},tDotPattern:{value:f},resolution:{value:new t},time:{value:0}},g=new s(new i(100,32,32),new r({uniforms:h,side:1,fragmentShader:u,vertexShader:`
       varying vec2 vUv;
       varying vec3 vPos;
       void main(){
         vUv=uv;
         vPos=position;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
-      }`}));g.position.y=-12.15;let _=matchMedia(`(prefers-reduced-motion: reduce)`),v,y=0;function b(t){_.matches||(v=requestAnimationFrame(b)),y&&(t-y<80||e())||(h.time.value+=Math.min(100,t-y)/1e3,y=t,p.render(g,m))}function x(){cancelAnimationFrame(v);let e=Math.min(1,960/d.clientWidth),t=Math.round(d.clientWidth*e),n=Math.round(d.clientHeight*e);t&&n&&(p.setSize(t,n,!1),h.resolution.value.set(t,n),m.aspect=t/n,m.updateProjectionMatrix(),y=0,b(performance.now()))}new ResizeObserver(x).observe(d),_.addEventListener(`change`,x)}d().catch(e=>console.warn(`Using static room lighting`,e));
+      }`}));g.position.y=-12.15;let _=matchMedia(`(prefers-reduced-motion: reduce)`),v,y=0;function b(t){_.matches||(v=requestAnimationFrame(b)),y&&(t-y<1e3/30-1||e())||(h.time.value+=Math.min(100,t-y)/1e3,y=t,p.render(g,m))}function x(){cancelAnimationFrame(v);let e=Math.min(1,960/Math.max(d.clientWidth,d.clientHeight)),t=Math.round(d.clientWidth*e),n=Math.round(d.clientHeight*e);t&&n&&(p.setSize(t,n,!1),h.resolution.value.set(t,n),m.aspect=t/n,m.updateProjectionMatrix(),y=0,b(performance.now()))}new ResizeObserver(x).observe(d),_.addEventListener(`change`,x)}d().catch(e=>console.warn(`Using static room lighting`,e));

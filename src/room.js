@@ -12,7 +12,7 @@ async function mountRoom() {
   camera.position.set(0, -9.83, -1.5)
   camera.lookAt(0, -9.81, 0)
   const uniforms = {
-    uColor1: { value: new T.Color('#6a6f7d') },
+    uColor1: { value: new T.Color('#6a717d') },
     uColor2: { value: new T.Color('#e1e6f1') },
     tDotPattern: { value: dots },
     resolution: { value: new T.Vector2() },
@@ -39,14 +39,14 @@ async function mountRoom() {
   let frame, last = 0
   function paint(now) {
     if (!reduced.matches) frame = requestAnimationFrame(paint)
-    if (last && (now - last < 80 || scrolling())) return
+    if (last && (now - last < 1000 / 30 - 1 || scrolling())) return
     uniforms.time.value += Math.min(100, now - last) / 1000
     last = now
     renderer.render(room, camera)
   }
   function resize() {
     cancelAnimationFrame(frame)
-    const scale = Math.min(1, 960 / canvas.clientWidth)
+    const scale = Math.min(1, 960 / Math.max(canvas.clientWidth, canvas.clientHeight))
     const w = Math.round(canvas.clientWidth * scale),
       h = Math.round(canvas.clientHeight * scale)
     if (!w || !h) return
