@@ -28,7 +28,7 @@ The site is a static build for a domain root. Render can use the included `rende
 
 ## Résumé and visits
 
-Replace `public/resume.pdf` on main to update both download links. Keep the same lowercase filename. The printable HTML and Markdown profile are maintained separately.
+Replace `public/resume.pdf` on main to update both download links. Keep the same lowercase filename. After the tests pass, GitHub Actions copies the PDF into the tracked dist folder and commits it if needed. The printable HTML and Markdown profile are maintained separately.
 
 Choose Print / Save PDF under Experience for an A4 copy. The print layout reuses the timeline. Keep contact and skills in sync with profile.md.
 
