@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { test, expect } from '@playwright/test'
 
 test('a reload displays the latest count without adding a visit', async ({ page }) => {
@@ -7,9 +8,9 @@ test('a reload displays the latest count without adding a visit', async ({ page 
     return route.fulfill({ json: { key: 'test', value: 1234 } })
   })
   await page.goto('/')
-  await expect(page.getByText('1,234 visits')).toBeVisible()
+  await expect(page.getByText('Visitors 1,234')).toBeVisible()
   await page.reload()
-  await expect(page.getByText('1,234 visits')).toBeVisible()
+  await expect(page.getByText('Visitors 1,234')).toBeVisible()
   expect(calls).toEqual(['/api/v1/hit/test', '/api/v1/get/test'])
 })
 
@@ -26,4 +27,17 @@ test('mobile visitors can print the résumé even when counting fails', async ({
   }
   await expect(page.locator('#contact')).toBeHidden()
   await page.pdf({ path: 'test-results/resume.pdf', preferCSSPageSize: true })
+})
+
+test('the hero downloads the replaceable PDF and the header switches themes', async ({ page }) => {
+  await page.route('https://countapi.mileshilliard.com/**', route => route.fulfill({ json: {value: 21} }))
+  await page.goto('/')
+  await expect(page.locator('header')).toContainText('Visitors 21')
+  await page.getByRole('button', {name: 'Switch to dark theme'}).click()
+  await expect(page.getByRole('button', {name: 'Switch to light theme'})).toBeVisible()
+  const download = page.waitForEvent('download')
+  await page.locator('#hero').getByRole('link', {name: 'Download Resume'}).click()
+  const file = await download
+  expect(await readFile(await file.path())).toEqual(await readFile('public/resume.pdf'))
+  await expect(page.locator('#experience').getByRole('link', {name: 'Download Resume'})).toHaveAttribute('href', '/resume.pdf')
 })

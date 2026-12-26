@@ -28,8 +28,10 @@ The site is a static build for a domain root. Render can use the included `rende
 
 ## Résumé and visits
 
+Replace `public/resume.pdf` on main to update both download links. Keep the same lowercase filename. The printable HTML and Markdown profile are maintained separately.
+
 Choose Print / Save PDF under Experience for an A4 copy. The print layout reuses the timeline. Keep contact and skills in sync with profile.md.
 
-The production footer estimates visits using [CountAPI](https://countapi.mileshilliard.com/). Requests go directly to the provider, which sees the visitor's IP address. Each browser stores a timestamp locally for deduplication. Reloads within 30 minutes read the total. Blocked storage, failed requests and invalid results hide the count. The key is public, so the total can be inflated. Local builds skip counting unless VITE_VISIT_KEY is set to a separate test key.
+The production header estimates visits using [CountAPI](https://countapi.mileshilliard.com/). Requests go directly to the provider, which sees the visitor's IP address. Each browser stores a timestamp locally for deduplication. Reloads within 30 minutes read the total. Blocked storage, failed requests and invalid results leave a dash. The key is public, so the total can be inflated. Local builds skip counting unless VITE_VISIT_KEY is set to a separate test key.
 
 Run `npm test` with Chrome installed. GitHub Actions checks API behavior, browser behavior and the production build on pull requests and main. Render handles deployment. The Blueprint uses After CI Checks Pass. For a manually configured Render site, select that option in the site's Auto-Deploy settings to enforce the same gate.

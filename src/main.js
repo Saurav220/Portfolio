@@ -7,7 +7,6 @@ import { createPortraitTurn } from './portrait-turn.js'
 
 const root = document.documentElement
 const header = document.querySelector('.masthead')
-const menuButton = document.querySelector('.menu')
 const themeButton = document.querySelector('.theme')
 const navLinks = Array.from(document.querySelectorAll('.navigation a'))
 const sections = navLinks.map(link => document.querySelector(link.hash))
@@ -23,28 +22,6 @@ updateTheme(root.dataset.theme === 'dark')
 themeButton.addEventListener('click', () => {
   updateTheme(root.dataset.theme !== 'dark')
   try { localStorage.setItem('saurav-theme', root.dataset.theme) } catch { /* Storage is optional. */ }
-})
-
-function setMenu(open) {
-  header.classList.toggle('open', open)
-  menuButton.setAttribute('aria-expanded', String(open))
-  menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
-  if (open) navLinks[0].focus({ preventScroll: true })
-}
-
-menuButton.addEventListener('click', () => setMenu(!header.classList.contains('open')))
-mobile.addEventListener('change', () => setMenu(false))
-document.addEventListener('click', event => {
-  if (header.classList.contains('open') && !menuButton.contains(event.target)) setMenu(false)
-})
-document.addEventListener('focusin', event => {
-  if (header.classList.contains('open') && !header.contains(event.target)) setMenu(false)
-})
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && header.classList.contains('open')) {
-    setMenu(false)
-    menuButton.focus()
-  }
 })
 
 const clock = document.querySelector('.local-time')
@@ -111,7 +88,7 @@ function syncViewport() {
   const atAnchor = sections[current]?.matches(':target') &&
     Math.abs(positions[current] - (mobile.matches ? 64 : 72)) < 2
   if (Math.abs(y - lastY) > 5 || y < 10 || atAnchor) {
-    const hide = y > 115 && y > lastY && !atAnchor && !header.classList.contains('open')
+    const hide = y > 115 && y > lastY && !atAnchor
     header.classList.toggle('hidden', hide)
     lastY = y
   }
@@ -249,8 +226,8 @@ async function showVisits() {
   const record = () => countVisit('https://countapi.mileshilliard.com/api/v1', key, localStorage)
   const count = await (navigator.locks ? navigator.locks.request(key, record) : record())
   document.querySelector('#visits').textContent =
-    count.toLocaleString('en-US') + (count === 1 ? ' visit' : ' visits')
+    count.toLocaleString('en-US')
 }
-showVisits().catch(() => { /* Leave the count hidden when storage or the API is unavailable. */ })
+showVisits().catch(() => { /* Keep the placeholder when storage or the API is unavailable. */ })
 
 document.querySelector('#print-resume').addEventListener('click', () => window.print())

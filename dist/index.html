@@ -29,8 +29,8 @@
         if (localStorage.getItem('saurav-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
       } catch {}
     </script>
-    <script type="module" crossorigin src="/assets/index-BBz0_6YO.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CZGQnoW3.css">
+    <script type="module" crossorigin src="/assets/index-AQEJBFIS.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Cx9b0I79.css">
   </head>
   <body>
     <canvas class="light-room" aria-hidden="true"></canvas>
@@ -53,20 +53,12 @@
     <a class="skip" href="#projects">Skip to work</a>
     <header class="masthead">
       <a class="brand" href="#hero" aria-label="Saurav Pratihasta, home"><h1 id="hero-title">Saurav <span>Pratihasta</span></h1><img width="74" height="42" src="/mark.svg" alt="SP"></a>
-      <nav class="navigation" id="navigation" aria-label="Main">
-        <a href="#hero" aria-current="location">Home</a>
-        <a href="#projects">Work</a>
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a class="mobile-only" href="#contact">Contact</a>
-      </nav>
       <div class="actions">
+        <span class="pill visitors" title="Estimated visits, counted once per browser every 30 minutes">Visitors <span id="visits">—</span></span>
         <button type="button" class="theme icon-button" aria-label="Switch to dark theme">
           <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
           <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></g></svg>
         </button>
-        <a class="pill talk" href="#contact">Let’s talk<svg class="icon up-right" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <button type="button" class="mobile-only menu icon-button" aria-label="Open menu" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
       </div>
     </header>
 
@@ -88,7 +80,7 @@
             <p>Full-stack developer &amp; product builder</p>
           </div>
           <div class="hero-actions">
-            <a class="pill hero-work" href="#projects">Work<svg class="icon down-right" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="pill hero-resume" href="/resume.pdf" download="Saurav-Pratihasta.pdf" aria-label="Download Resume">Resume<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
             <button class="portrait-toggle" type="button" aria-pressed="false" hidden>Spacesuit</button>
           </div>
           <div class="location"><svg aria-hidden="true"><use href="#globe"/></svg><span>Noida, IN</span><time class="local-time">IST</time></div>
@@ -290,6 +282,7 @@
           <p>React, Next.js, FastAPI, Node.js, PostgreSQL, MongoDB, Redis</p>
           <p>Linux, Docker, Git, GitHub, Vercel, PyTorch, Hugging Face</p>
         </div>
+        <a class="line-link resume-download" href="/resume.pdf" download="Saurav-Pratihasta.pdf">Download Resume <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
         <button class="line-link" id="print-resume" type="button">Print / Save PDF <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></button>
       </section>
     </main>
@@ -331,8 +324,15 @@
         <img class="footer-portrait" src="/footer-cartoon.webp" width="694" height="1040" alt="Cartoon portrait of Saurav Pratihasta in a hoodie and orange sneakers" fetchpriority="low" decoding="async">
         <canvas class="footer-crowd" data-depth="front" aria-hidden="true"></canvas>
       </div>
+      <nav class="navigation" id="navigation" aria-label="Main">
+        <a href="#hero" aria-current="location">Home</a>
+        <a href="#projects">Work</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
       <div class="credits">
-        <span>© <span id="year">2026</span> Saurav Pratihasta<span id="visits" title="Estimated visits, counted once per browser every 30 minutes"></span></span>
+        <span>© <span id="year">2026</span> Saurav Pratihasta</span>
         <div>
           <button type="button" data-dialog="agent" aria-haspopup="dialog">Text profile</button>
           <button type="button" data-dialog="share" aria-haspopup="dialog">Share / QR</button>
